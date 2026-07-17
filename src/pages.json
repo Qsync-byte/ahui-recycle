@@ -1,0 +1,79 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue"
+    }
+  },
+  "pages": [
+    { "path": "pages/home/home", "style": { "navigationBarTitleText": "阿辉数码回收", "enablePullDownRefresh": true } },
+    { "path": "pages/quotation/quotation", "style": { "navigationBarTitleText": "回收报价" } },
+    { "path": "pages/free-query/free-query", "style": { "navigationBarTitleText": "免费估价" } },
+    { "path": "pages/order/create", "style": { "navigationBarTitleText": "一键下单" } },
+    { "path": "pages/order/list", "style": { "navigationBarTitleText": "我的订单" } },
+    { "path": "pages/order/detail", "style": { "navigationBarTitleText": "订单详情" } },
+    { "path": "pages/mine/mine", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/mine/settings", "style": { "navigationBarTitleText": "设置" } },
+    { "path": "pages/mine/feedback", "style": { "navigationBarTitleText": "意见反馈" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "阿辉数码回收",
+    "navigationBarBackgroundColor": "#0BAE7E",
+    "backgroundColor": "#F1EFE8"
+  },
+  "tabBar": {
+    "color": "#888780",
+    "selectedColor": "#0BAE7E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/quotation/quotation", "text": "报价" },
+      { "pagePath": "pages/order/list", "text": "订单" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "preloadRule": {
+    "pages/home/home": { "network": "all", "packages": [] }
+  },
+  "subPackages": [
+    {
+      "root": "pages/query",
+      "pages": [
+        { "path": "product-list", "style": { "navigationBarTitleText": "产品列表" } },
+        { "path": "product-search", "style": { "navigationBarTitleText": "商品搜索" } },
+        { "path": "phone-check", "style": { "navigationBarTitleText": "手机检测" } },
+        { "path": "chip-query", "style": { "navigationBarTitleText": "芯片查询" } },
+        { "path": "evaluation", "style": { "navigationBarTitleText": "评估" } }
+      ]
+    },
+    {
+      "root": "pages/member",
+      "pages": [
+        { "path": "brand", "style": { "navigationBarTitleText": "品牌" } },
+        { "path": "membership", "style": { "navigationBarTitleText": "开通会员" } },
+        { "path": "wallet", "style": { "navigationBarTitleText": "我的钱包" } },
+        { "path": "withdrawal", "style": { "navigationBarTitleText": "提现记录" } },
+        { "path": "paymethod", "style": { "navigationBarTitleText": "收款方式" } },
+        { "path": "paymethod-add", "style": { "navigationBarTitleText": "新增收款方式" } },
+        { "path": "invite", "style": { "navigationBarTitleText": "邀请好友" } }
+      ]
+    },
+    {
+      "root": "pages/agent",
+      "pages": [
+        { "path": "agent", "style": { "navigationBarTitleText": "区域代理" } }
+      ]
+    },
+    {
+      "root": "pages/help",
+      "pages": [
+        { "path": "help", "style": { "navigationBarTitleText": "帮助中心" } },
+        { "path": "faq", "style": { "navigationBarTitleText": "回收疑问指导" } },
+        { "path": "guide", "style": { "navigationBarTitleText": "透明修宝典" } },
+        { "path": "exam", "style": { "navigationBarTitleText": "考试练习" } }
+      ]
+    }
+  ]
+}

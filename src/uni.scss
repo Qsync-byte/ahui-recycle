@@ -1,0 +1,51 @@
+/* ============================================================
+   阿辉数码回收 · 品牌主题（uni-ui 组件库变量）
+   主色：环保绿 #0BAE7E（区别于微信绿 #07C160，体现数码回收属性）
+   说明：以下 $uni-* 变量会在编译期注入 uni-ui 组件样式，
+        修改主色即可全局统一换肤，无需逐个组件改。
+   ============================================================ */
+
+/* —— 主色（品牌绿）—— */
+$uni-primary: #0BAE7E;
+$uni-primary-disable: #8FCDB8;
+$uni-primary-light: #E3F6F0;
+
+/* —— 成功（与品牌同源绿，强化确认感）—— */
+$uni-success: #0BAE7E;
+$uni-success-disable: #8FCDB8;
+$uni-success-light: #E3F6F0;
+
+/* —— 警示 —— */
+$uni-warning: #FF9A2E;
+$uni-warning-disable: #FFCB94;
+$uni-warning-light: #FFF1E2;
+
+/* —— 错误 —— */
+$uni-error: #F5414D;
+$uni-error-disable: #FBA9AE;
+$uni-error-light: #FDE6E8;
+
+/* —— 信息/次要 —— */
+$uni-info: #8F939C;
+$uni-info-disable: #C8C9CC;
+$uni-info-light: #F4F4F5;
+
+/* ============================================================
+   全局 CSS 变量（供业务页面复用，与上方品牌色保持一致）
+   用法：在页面 wxss 里 var(--brand-primary)
+   ============================================================ */
+page {
+  --brand-primary: #0BAE7E;
+  --brand-primary-light: #E3F6F0;
+  --brand-primary-disable: #8FCDB8;
+  --brand-text: #1A1A1A;
+  --brand-text-weak: #8F939C;
+  --brand-bg: #F5F7F6;
+  --brand-line: #EDEFF0;
+  --brand-warning: #FF9A2E;
+  --brand-error: #F5414D;
+
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-size: 28rpx;
+}

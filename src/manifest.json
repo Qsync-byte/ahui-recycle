@@ -1,0 +1,36 @@
+{
+  "name": "阿辉数码回收",
+  "appid": "wxfdd6d6b6ef01434b",
+  "description": "阿辉数码回收小程序",
+  "version": {
+    "name": "1.0.0",
+    "code": "100"
+  },
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app"
+  },
+  "mp-weixin": {
+    "appid": "wxfdd6d6b6ef01434b",
+    "setting": {
+      "urlCheck": true,
+      "es6": true,
+      "postcss": true,
+      "minified": true,
+      "newFeature": true,
+      "__usePrivacyCheck__": true
+    },
+    "usingComponents": true,
+    "permission": {
+      "scope.userLocation": {
+        "desc": "用于展示附近回收点（后续阶段启用）"
+      }
+    }
+  },
+  "h5": {
+    "router": {
+      "mode": "hash"
+    }
+  }
+}
