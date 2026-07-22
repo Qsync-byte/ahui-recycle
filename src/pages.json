@@ -19,8 +19,10 @@
   "globalStyle": {
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "阿辉数码回收",
-    "navigationBarBackgroundColor": "#0BAE7E",
-    "backgroundColor": "#F1EFE8"
+    "navigationBarBackgroundColor": "#00D08F",
+    "backgroundColor": "#FFFFFF",
+    "backgroundColorTop": "#FFFFFF",
+    "backgroundColorBottom": "#FFFFFF"
   },
   "tabBar": {
     "color": "#888780",
