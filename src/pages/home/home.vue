@@ -166,11 +166,12 @@ onShareAppMessage(() => {
 .hero-sub { font-size: 24rpx; opacity: 0.9; margin-top: 6rpx; }
 .hero-cta { background: #fff; color: #04342C; border-radius: 999rpx; font-size: 26rpx; padding: 0 28rpx; height: 64rpx; line-height: 64rpx; margin: 0; }
 
-.platforms { margin-top: 24rpx; border-radius: 16rpx; padding: 10rpx }
+.platforms { margin-top: 24rpx; border-radius: 16rpx; padding: 10rpx; }
 .platform-list { display: flex; justify-content: space-around; }
 .platform-item { display: flex; flex-direction: column; align-items: center; }
-.platform-logo { width: 150rpx; height: 150rpx; border-radius: 16rpx; overflow: hidden; }
-.platform-name { font-size: 24rpx; color: #FFFFFF; line-height: 0; padding-bottom: 40rpx}
+.plat-hover { transform: scale(0.93); opacity: 0.85; }
+.platform-logo { width: 150rpx; height: 150rpx; border-radius: 24rpx; overflow: hidden; box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.12); }
+.platform-name { font-size: 24rpx; color: #2C2C2A; font-weight: 500; margin-top: 16rpx; }
 
 .trend-banner { margin-top: 24rpx; background: #CFF6E9; border-radius: 16rpx; padding: 20rpx; display: flex; align-items: center; gap: 16rpx; }
 .trend-info { flex: 1; display: flex; flex-direction: column; }
