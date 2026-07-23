@@ -15,6 +15,37 @@
       </view>
     </view>
 
+    <!-- 附近门店 -->
+    <view class="store-card">
+      <view class="store-brand" aria-hidden="true">
+        <text class="store-brand-icon">♻</text>
+        <text class="store-brand-name">数码回收</text>
+      </view>
+
+      <view class="store-content">
+        <view class="store-row store-heading">
+          <view class="store-title-wrap">
+            <text class="store-tag">附近门店</text>
+            <text class="store-title">{{ store.name }}</text>
+            <text class="store-distance">({{ store.distance }})</text>
+          </view>
+          <text class="store-action" hover-class="action-hover" @tap.stop="openStoreLocation">导航</text>
+        </view>
+
+        <view class="store-row" v-for="contact in store.contacts" :key="contact.phone">
+          <text class="store-detail store-contact">
+            {{ contact.name }}/{{ contact.phone }}({{ contact.note }})
+          </text>
+          <text class="store-action" hover-class="action-hover" @tap.stop="callPhone(contact.phone)">拨号</text>
+        </view>
+
+        <view class="store-row">
+          <text class="store-detail store-address">{{ store.address }}</text>
+          <text class="store-action" hover-class="action-hover" @tap.stop="copyAddress">复制</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 报价涨跌榜 Banner（占位图 + 跳转报价tab） -->
     <view class="trend-banner" @tap="goQuotation">
       <view class="ph ph-banner">报价涨跌榜 配图占位</view>
@@ -79,6 +110,17 @@ const platforms = [
   { name: '阿辉快手', logo: ksLogo },
   { name: '阿辉QQ', logo: qqLogo }
 ]
+const store = {
+  name: '阿辉数码回收',
+  distance: '1045KM',
+  latitude: 22.5368,
+  longitude: 114.0828,
+  address: '广东省深圳市福田区深南中路下步庙北区',
+  contacts: [
+    { name: '阿辉', phone: '16777377772', note: '微信同号' },
+    { name: '果弟', phone: '19892222222', note: '国产负责人' }
+  ]
+}
 const newItems = [
   { name: 'iPhone 15 Pro Max', spec: '256G · 原色钛金属', price: '¥ 7890' },
   { name: '华为 Mate 60 Pro', spec: '512G · 雅川青', price: '¥ 5610' },
@@ -91,6 +133,22 @@ const usedItems = [
 ]
 
 const goQuotation = () => uni.switchTab({ url: '/pages/quotation/quotation' })
+const callPhone = (phoneNumber) => uni.makePhoneCall({ phoneNumber })
+const copyAddress = () => {
+  uni.setClipboardData({
+    data: store.address,
+    success: () => uni.showToast({ title: '地址已复制', icon: 'success' })
+  })
+}
+const openStoreLocation = () => {
+  uni.openLocation({
+    latitude: store.latitude,
+    longitude: store.longitude,
+    name: store.name,
+    address: store.address,
+    scale: 18
+  })
+}
 
 onLoad(() => {
 
@@ -125,6 +183,22 @@ onShareAppMessage(() => {
 .plat-hover { transform: scale(0.93); opacity: 0.85; }
 .platform-logo { width: 150rpx; height: 150rpx; border-radius: 24rpx; overflow: hidden; box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.12); }
 .platform-name { font-size: 24rpx; color: #2C2C2A; font-weight: 500; margin-top: 16rpx; }
+
+.store-card { margin-top: 24rpx; padding: 22rpx 14rpx; background: transparent; border-radius: 8rpx; box-shadow: 0 12rpx 30rpx rgba(4, 52, 44, 0.28); display: flex; align-items: center; box-sizing: border-box; }
+.store-brand { width: 116rpx; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0BAE7E; }
+.store-brand-icon { font-size: 64rpx; line-height: 1; }
+.store-brand-name { margin-top: 5rpx; font-size: 18rpx; font-weight: 600; color: #07845F; }
+.store-content { min-width: 0; flex: 1; }
+.store-row { min-width: 0; height: 54rpx; display: flex; align-items: center; }
+.store-heading { height: 58rpx; }
+.store-title-wrap { min-width: 0; flex: 1; display: flex; align-items: center; }
+.store-tag { flex-shrink: 0; margin-right: 10rpx; padding: 3rpx 9rpx; background: linear-gradient(135deg, #FFB13B 0%, #FF5F75 100%); border-radius: 6rpx; box-shadow: 0 4rpx 10rpx rgba(255, 95, 117, 0.3); color: #fff; font-size: 19rpx; font-weight: 600; line-height: 28rpx; }
+.store-title { flex-shrink: 0; color: #24272C; font-size: 29rpx; font-weight: 600; }
+.store-distance { min-width: 0; margin-left: 8rpx; color: #90979F; font-size: 21rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.store-detail { min-width: 0; flex: 1; color: #1F2328; font-size: 25rpx; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.store-address { font-size: 24rpx; }
+.store-action { width: 72rpx; height: 40rpx; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #61BDFF 0%, #347BF3 100%); border-radius: 8rpx; box-shadow: 0 5rpx 12rpx rgba(52, 123, 243, 0.3); color: #fff; font-size: 21rpx; font-weight: 600; line-height: 40rpx; }
+.action-hover { opacity: 0.82; transform: scale(0.95); box-shadow: 0 2rpx 6rpx rgba(52, 123, 243, 0.24); }
 
 .trend-banner { margin-top: 24rpx; background: #CFF6E9; border-radius: 16rpx; padding: 20rpx; display: flex; align-items: center; gap: 16rpx; }
 .trend-info { flex: 1; display: flex; flex-direction: column; }
