@@ -93,55 +93,8 @@ const usedItems = [
 const goQuotation = () => uni.switchTab({ url: '/pages/quotation/quotation' })
 
 onLoad(() => {
-  // （已注释）原：请求
-  // 该接口为外部域名，需开发者工具勾选「不校验合法域名」或后台配置 request 合法域名；
-  // 恢复时取消下方注释即可。
-  // const params = { country_code: 'US', locale_name: 'en', currency_code: 'USD' }
-  // uni.request({
-  //   url: '',
-  //   method: 'POST',
-  //   header: { 'Content-Type': 'application/json' },
-  //   data: params,
-  //   timeout: 10000,
-  //   success: (res) => {
-  //     console.log('[address-rules] statusCode:', res.statusCode)
-  //     console.log('[address-rules] data:', JSON.stringify(res.data))
-  //     const rawPattern = res.data?.data?.fields?.postal_code?.pattern
-  //     console.log('[address-rules] postal_code pattern:', rawPattern)
-  //     const regex = toRegExp(rawPattern)
-  //     if (regex) {
-  //       const samples = ['90210', '12345-6789', '9021', 'ABCDE', '123456']
-  //       samples.forEach((v) => console.log(`[postal_code check] "${v}" =>`, regex.test(v)))
-  //     } else {
-  //       console.warn('[address-rules] postal_code 无有效 pattern，跳过校验')
-  //     }
-  //   },
-  //   fail: (err) => {
-  //     const msg = err?.errMsg || ''
-  //     if (msg.includes('timeout')) console.error('[address-rules] 请求超时')
-  //     else if (msg.includes('domain') || msg.includes('url not in domain list')) console.error('[address-rules] 域名未配置')
-  //     else console.error('[address-rules] request failed:', err)
-  //   }
-  // })
-})
 
-// （已注释）原：解析地址规则接口返回的正则 / 校验邮编
-// function toRegExp(pattern) {
-//   if (!pattern || typeof pattern !== 'string') return null
-//   const m = pattern.match(/^\/(.*)\/([a-z]*)$/i)
-//   try {
-//     return m ? new RegExp(m[1], m[2]) : new RegExp(pattern)
-//   } catch (e) {
-//     console.error('[address-rules] 无效正则:', pattern, e)
-//     return null
-//   }
-// }
-//
-// // 供表单调用：校验邮编是否合法
-// function validatePostalCode(value, pattern) {
-//   const regex = toRegExp(pattern)
-//   return regex ? regex.test(value) : true
-// }
+})
 
 onPullDownRefresh(() => { uni.stopPullDownRefresh() })
 
