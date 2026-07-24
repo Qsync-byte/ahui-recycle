@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">产品列表</text></view>
 
     <view class="grid">
       <view class="cell" v-for="(p, i) in list" :key="i">
@@ -17,12 +16,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
-
 // 静态写死（USE_MOCK=true，不调接口）
 const list = ref([
   { name: 'iPhone 15 Pro Max', price: '¥ 7890', tag: '全新' },
@@ -37,10 +30,7 @@ const list = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .grid { display: flex; flex-wrap: wrap; gap: 16rpx; margin-top: 8rpx; }
 .cell { width: calc(50% - 8rpx); background: #fff; border-radius: 12rpx; padding: 20rpx; display: flex; flex-direction: column; align-items: center; }

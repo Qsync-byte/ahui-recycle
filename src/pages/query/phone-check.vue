@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">手机检测</text></view>
 
     <view class="phone">
       <view class="ph ph-card">手机正面 配图占位</view>
@@ -20,12 +19,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
-
 // 静态写死（USE_MOCK=true，不调接口）
 const checks = ref([
   { name: '外观 / 屏幕', ok: true },
@@ -39,10 +32,7 @@ const runCheck = () => uni.showToast({ title: '检测完成（演示）', icon: 
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .phone { margin-top: 16rpx; }
 .ph-card { width: 100%; height: 420rpx; border-radius: 16rpx; }

@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">回收疑问指导</text></view>
 
     <view class="faq" v-for="(f, i) in list" :key="i">
       <text class="q">Q：{{ f.q }}</text>
@@ -11,12 +10,6 @@
 
 <script setup>
 import { ref } from 'vue'
-
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
 
 // 静态写死（USE_MOCK=true，不调接口）
 const list = ref([
@@ -29,10 +22,7 @@ const list = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .faq { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-top: 16rpx; }
 .q { display: block; font-size: 28rpx; color: #2C2C2A; font-weight: 500; }

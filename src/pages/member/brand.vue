@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">品牌</text></view>
 
     <view class="hero">
       <view class="ph ph-logo">Logo 占位</view>
@@ -29,12 +28,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
-
 // 静态写死（USE_MOCK=true，不调接口）
 const advs = ref([
   { name: '高价回收', desc: '实时行情报价，高于市场均价' },
@@ -45,10 +38,7 @@ const advs = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .hero { margin-top: 16rpx; background: linear-gradient(135deg, #0BAE7E, #088e66); border-radius: 16rpx; padding: 40rpx; display: flex; align-items: center; gap: 24rpx; color: #fff; }
 .ph-logo { width: 120rpx; height: 120rpx; border-radius: 24rpx; }

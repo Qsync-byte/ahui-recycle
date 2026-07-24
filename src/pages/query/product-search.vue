@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">商品搜索</text></view>
 
     <view class="search">
       <view class="ph ph-banner">搜索配图占位</view>
@@ -24,11 +23,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
 const goList = () => uni.navigateTo({ url: '/pages/query/product-list' })
 
 // 静态写死（USE_MOCK=true，不调接口）
@@ -41,10 +35,7 @@ const results = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .search { display: flex; align-items: center; gap: 16rpx; padding: 24rpx 0; }
 .ph-banner { width: 120rpx; height: 64rpx; border-radius: 12rpx; flex-shrink: 0; }

@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">帮助中心</text></view>
 
     <view class="entry" v-for="(e, i) in entries" :key="i" @tap="go(e.url)">
       <view class="ph ph-img">图</view>
@@ -22,11 +21,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
 const go = (url) => uni.navigateTo({ url })
 
 // 静态写死（USE_MOCK=true，不调接口）
@@ -43,10 +37,7 @@ const faqs = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .entry { display: flex; align-items: center; gap: 16rpx; background: #fff; border-radius: 12rpx; padding: 20rpx; margin-top: 16rpx; }
 .ph-img { width: 96rpx; height: 96rpx; border-radius: 12rpx; flex-shrink: 0; }

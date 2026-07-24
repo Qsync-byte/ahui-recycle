@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">邀请好友</text></view>
 
     <view class="hero">
       <text class="hero-title">邀好友 · 赚佣金</text>
@@ -28,11 +27,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
 const goAgent = () => uni.navigateTo({ url: '/pages/agent/agent' })
 
 // 静态写死（USE_MOCK=true，不调接口）
@@ -47,10 +41,7 @@ const copy = () => uni.setClipboardData({ data: code.value })
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .hero { margin-top: 16rpx; background: linear-gradient(135deg, #0BAE7E, #088e66); border-radius: 16rpx; padding: 40rpx; color: #fff; text-align: center; }
 .hero-title { display: block; font-size: 40rpx; font-weight: 700; }

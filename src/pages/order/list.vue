@@ -12,11 +12,13 @@
       </view>
     </view>
     <view class="empty" v-if="!orders.length">暂无订单</view>
+    <tab-bar />
   </view>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 
 const statusMap = ['待受理', '已报价', '待寄出', '运输中', '验机中', '已完成', '已取消']
 const statusText = (s) => statusMap[s] || '未知'
@@ -30,10 +32,12 @@ const orders = ref([
 ])
 
 const goDetail = (orderNo) => uni.navigateTo({ url: `/pages/order/detail?id=${orderNo}` })
+
+onShow(() => uni.hideTabBar({ animation: false }))
 </script>
 
 <style scoped>
-.list { padding: 24rpx; }
+.list { padding: 24rpx; background: #FFFFFF; }
 .ph { background: repeating-linear-gradient(45deg, #ededed, #ededed 10rpx, #f6f6f6 10rpx, #f6f6f6 20rpx); border: 1rpx dashed #cfcfcf; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 22rpx; }
 .ph-img { width: 96rpx; height: 96rpx; border-radius: 12rpx; flex-shrink: 0; }
 

@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">透明修宝典</text></view>
 
     <view class="banner">
       <view class="ph ph-wide">修宝科普 配图占位</view>
@@ -20,12 +19,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
-
 // 静态写死（USE_MOCK=true，不调接口）
 const list = ref([
   { title: '电池健康度影响多大', desc: '低于 80% 明显折价，建议回收前评估。' },
@@ -36,10 +29,7 @@ const list = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .banner { margin-top: 16rpx; }
 .ph-wide { width: 100%; height: 220rpx; border-radius: 16rpx; }

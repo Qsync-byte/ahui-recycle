@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">开通会员</text></view>
 
     <view class="hero">
       <text class="hero-title">阿辉会员</text>
@@ -23,12 +22,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
-
 // 静态写死（USE_MOCK=true，不调接口）
 const rights = ref([
   { name: '回收加价', desc: '会员专属报价，每台多赚 30~80 元' },
@@ -41,10 +34,7 @@ const open = () => uni.showToast({ title: '会员开通（演示）', icon: 'non
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .hero { margin-top: 16rpx; background: linear-gradient(135deg, #0BAE7E, #088e66); border-radius: 16rpx; padding: 40rpx; color: #fff; text-align: center; }
 .hero-title { display: block; font-size: 40rpx; font-weight: 700; }

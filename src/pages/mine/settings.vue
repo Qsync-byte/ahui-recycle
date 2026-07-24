@@ -23,7 +23,7 @@ const logout = () => { userStore.logout(); uni.showToast({ title: '已退出' })
 </script>
 
 <style scoped>
-.settings { padding: 24rpx; }
+.settings { padding: 24rpx; background: #FFFFFF; }
 .item { background: #fff; border-radius: 12rpx; padding: 28rpx 24rpx; margin-bottom: 12rpx; display: flex; justify-content: space-between; }
 .arrow { color: #aaa; }
 .logout { background: #fff; color: #A32D2D; border-radius: 12rpx; margin-top: 24rpx; }

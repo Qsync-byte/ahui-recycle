@@ -49,7 +49,7 @@ const submitLogistics = () => {
 </script>
 
 <style scoped>
-.detail { padding: 24rpx; }
+.detail { padding: 24rpx; background: #FFFFFF; }
 .card { background: #fff; border-radius: 12rpx; padding: 24rpx; }
 .line { display: block; padding: 10rpx 0; color: #2C2C2A; font-size: 28rpx; }
 

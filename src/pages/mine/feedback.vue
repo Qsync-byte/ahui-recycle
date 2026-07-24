@@ -38,7 +38,7 @@ const submit = () => {
 </script>
 
 <style scoped>
-.feedback { padding: 24rpx; }
+.feedback { padding: 24rpx; background: #FFFFFF; }
 .textarea { background: #fff; border-radius: 12rpx; padding: 20rpx; width: 100%; height: 240rpx; font-size: 28rpx; box-sizing: border-box; }
 .upload { display: flex; gap: 16rpx; margin-top: 24rpx; }
 .img { width: 160rpx; height: 160rpx; }

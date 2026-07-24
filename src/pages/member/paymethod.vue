@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">收款方式</text></view>
 
     <view class="row" v-for="(m, i) in list" :key="i">
       <view class="ph ph-img">{{ m.icon }}</view>
@@ -18,11 +17,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
 const goAdd = () => uni.navigateTo({ url: '/pages/member/paymethod-add' })
 
 // 静态写死（USE_MOCK=true，不调接口）
@@ -33,10 +27,7 @@ const list = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .row { display: flex; align-items: center; gap: 16rpx; background: #fff; border-radius: 12rpx; padding: 20rpx; margin-top: 16rpx; }
 .ph-img { width: 80rpx; height: 80rpx; border-radius: 999rpx; font-size: 30rpx; color: #0BAE7E; flex-shrink: 0; }

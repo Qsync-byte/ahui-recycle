@@ -24,12 +24,13 @@
     </view>
 
     <view class="footer-tip">以上为参考报价 · 实际以验机检测结果为准</view>
+    <tab-bar />
   </view>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import { onShareAppMessage } from '@dcloudio/uni-app'
+import { onShow, onShareAppMessage } from '@dcloudio/uni-app'
 import { USE_MOCK } from '@/utils/config'
 
 const tabs = [
@@ -66,6 +67,8 @@ const switchTab = (key) => { active.value = key; activeList.value = dataMap[key]
 
 const goSearch = () => uni.navigateTo({ url: '/pages/query/product-search' })
 
+onShow(() => uni.hideTabBar({ animation: false }))
+
 onShareAppMessage(() => {
   const code = uni.getStorageSync('inviteCode') || ''
   return { title: '阿辉数码回收 · 实时报价', path: `/pages/quotation/quotation?inviter=${code}` }
@@ -73,7 +76,7 @@ onShareAppMessage(() => {
 </script>
 
 <style scoped>
-.quotation { padding: 0 24rpx 24rpx; }
+.quotation { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 .ph { background: repeating-linear-gradient(45deg, #ededed, #ededed 10rpx, #f6f6f6 10rpx, #f6f6f6 20rpx); border: 1rpx dashed #cfcfcf; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 22rpx; }
 .ph-search { width: 120rpx; height: 64rpx; border-radius: 12rpx; flex-shrink: 0; }
 .ph-img { width: 96rpx; height: 96rpx; border-radius: 12rpx; flex-shrink: 0; }

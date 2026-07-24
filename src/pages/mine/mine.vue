@@ -20,11 +20,13 @@
     </view>
 
     <view class="tip">邀请好友回收成功，可得现金佣金</view>
+    <tab-bar />
   </view>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 
 // 静态写死（USE_MOCK=true，无登录态）
 const nickname = ref('阿辉用户')
@@ -36,10 +38,12 @@ const copyInvite = () => {
   if (!inviteCode.value) return uni.showToast({ title: '暂无可复制邀请码', icon: 'none' })
   uni.setClipboardData({ data: inviteCode.value })
 }
+
+onShow(() => uni.hideTabBar({ animation: false }))
 </script>
 
 <style scoped>
-.mine { padding: 24rpx; }
+.mine { padding: 24rpx; background: #FFFFFF; }
 .ph { background: repeating-linear-gradient(45deg, #ededed, #ededed 10rpx, #f6f6f6 10rpx, #f6f6f6 20rpx); border: 1rpx dashed #cfcfcf; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 22rpx; }
 .ph-avatar { width: 120rpx; height: 120rpx; border-radius: 999rpx; }
 

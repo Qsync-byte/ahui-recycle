@@ -51,7 +51,7 @@ const submit = () => {
 </script>
 
 <style scoped>
-.create { padding: 24rpx; }
+.create { padding: 24rpx; background: #FFFFFF; }
 .ph { background: repeating-linear-gradient(45deg, #ededed, #ededed 10rpx, #f6f6f6 10rpx, #f6f6f6 20rpx); border: 1rpx dashed #cfcfcf; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 22rpx; }
 .ph-img { width: 120rpx; height: 120rpx; border-radius: 12rpx; flex-shrink: 0; }
 

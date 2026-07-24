@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">芯片查询</text></view>
 
     <view class="search">
       <input class="input" v-model="model" placeholder="输入型号，如 iPhone 15 Pro Max" />
@@ -20,12 +19,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
-
 const model = ref('iPhone 15 Pro Max')
 // 静态写死（USE_MOCK=true，不调接口）
 const result = ref({ model: 'iPhone 15 Pro Max', chip: 'Apple A17 Pro', process: '3nm', price: '¥ 7890' })
@@ -37,10 +30,7 @@ const query = () => {
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .search { display: flex; gap: 16rpx; align-items: center; margin-top: 16rpx; }
 .input { flex: 1; background: #fff; border-radius: 999rpx; padding: 18rpx 28rpx; font-size: 26rpx; }

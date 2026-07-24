@@ -1,6 +1,5 @@
 <template>
   <view class="page">
-    <view class="topbar"><text class="back" @tap="back">‹ 返回</text><text class="title">评估</text></view>
 
     <view class="card">
       <view class="ph ph-banner">评估结论 配图占位</view>
@@ -24,11 +23,6 @@
 <script setup>
 import { ref } from 'vue'
 
-const back = () => {
-  const pages = getCurrentPages()
-  if (pages.length > 1) uni.navigateBack()
-  else uni.switchTab({ url: '/pages/home/home' })
-}
 const goOrder = () => uni.navigateTo({ url: '/pages/order/create' })
 
 // 静态写死（USE_MOCK=true，不调接口）
@@ -37,10 +31,7 @@ const price = ref('3200')
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; }
-.topbar { display: flex; align-items: center; height: 88rpx; }
-.back { color: #0BAE7E; font-size: 28rpx; }
-.title { flex: 1; text-align: center; font-size: 30rpx; font-weight: 600; margin-right: 56rpx; }
+.page { padding: 0 24rpx 24rpx; background: #FFFFFF; }
 
 .card { margin-top: 16rpx; background: #fff; border-radius: 16rpx; padding: 24rpx; display: flex; gap: 20rpx; align-items: center; }
 .ph-banner { width: 200rpx; height: 150rpx; border-radius: 12rpx; flex-shrink: 0; }
