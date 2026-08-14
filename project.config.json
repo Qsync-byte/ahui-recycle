@@ -32,7 +32,7 @@
     }
   },
   "compileType": "miniprogram",
-  "libVersion": "3.0.0",
+  "libVersion": "3.16.2",
   "appid": "wxfdd6d6b6ef01434b",
   "projectname": "ahui-recycle",
   "condition": {},

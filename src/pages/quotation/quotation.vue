@@ -2,7 +2,6 @@
   <view class="quotation">
     <!-- 商品搜索（占位，点击进入搜索页） -->
     <view class="search" @tap="goSearch">
-      <view class="ph ph-search">商品搜索 配图占位</view>
       <input class="search-input" placeholder="搜索品牌 / 型号，如 iPhone 15" disabled />
     </view>
 
@@ -76,27 +75,27 @@ onShareAppMessage(() => {
 </script>
 
 <style scoped>
-.quotation { padding: 0 24rpx 24rpx; background: #FFFFFF; }
+.quotation { padding: 0 24rpx 24rpx; background: #FFFFFF; min-height: 100vh; }
 .ph { background: repeating-linear-gradient(45deg, #ededed, #ededed 10rpx, #f6f6f6 10rpx, #f6f6f6 20rpx); border: 1rpx dashed #cfcfcf; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 22rpx; }
-.ph-search { width: 120rpx; height: 64rpx; border-radius: 12rpx; flex-shrink: 0; }
-.ph-img { width: 96rpx; height: 96rpx; border-radius: 12rpx; flex-shrink: 0; }
+.ph-img { width: 96rpx; height: 96rpx; border-radius: 12rpx; flex-shrink: 0; margin-right: 24rpx; }
 
-.search { display: flex; align-items: center; gap: 16rpx; padding: 24rpx 0; }
-.search-input { flex: 1; background: #fff; border-radius: 999rpx; padding: 18rpx 28rpx; font-size: 26rpx; color: #2C2C2A; }
+.search { display: flex; align-items: center; padding: 24rpx 0; }
+.search-input { flex: 1; background: #F7F8FA; border-radius: 999rpx; padding: 18rpx 28rpx; font-size: 26rpx; color: #2C2C2A; }
 
-.tabs { display: flex; gap: 12rpx; padding-bottom: 24rpx; }
-.tab { padding: 12rpx 36rpx; border-radius: 999rpx; background: #e3e1d8; color: #5F5E5A; font-size: 26rpx; }
-.tab.active { background: #0BAE7E; color: #fff; }
+.tabs { display: flex; padding-bottom: 24rpx; }
+.tab { margin-right: 12rpx; padding: 12rpx 36rpx; border-radius: 999rpx; background: #F2F0EB; color: #8A8882; font-size: 26rpx; font-weight: 500; }
+.tab:last-child { margin-right: 0; }
+.tab.active { background: #0BAE7E; color: #fff; font-weight: 600; }
 
 .list { }
-.row { display: flex; align-items: center; gap: 16rpx; background: #fff; border-radius: 12rpx; padding: 20rpx; margin-bottom: 12rpx; }
-.row-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-.row-name { color: #2C2C2A; font-size: 28rpx; }
-.row-sub { color: #8a8a8a; font-size: 22rpx; margin-top: 6rpx; }
-.row-price { color: #0BAE7E; font-weight: 600; font-size: 30rpx; }
-.row-trend { margin-left: 8rpx; font-size: 30rpx; font-weight: 600; }
+.row { display: flex; align-items: center; background: #fff; border-radius: 12rpx; padding: 24rpx 20rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.row-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; margin-right: 20rpx; }
+.row-name { color: #2C2C2A; font-size: 30rpx; font-weight: 500; }
+.row-sub { color: #B0B0B0; font-size: 24rpx; margin-top: 8rpx; }
+.row-price { color: #0BAE7E; font-weight: 700; font-size: 32rpx; white-space: nowrap; }
+.row-trend { margin-left: 8rpx; font-size: 32rpx; font-weight: 700; }
 .row-trend.up { color: #0BAE7E; }
 .row-trend.down { color: #D9534F; }
 
-.footer-tip { text-align: center; color: #9a9a9a; font-size: 22rpx; margin-top: 32rpx; }
+.footer-tip { text-align: center; color: #B0B0B0; font-size: 22rpx; margin-top: 32rpx; padding-bottom: 24rpx; }
 </style>
