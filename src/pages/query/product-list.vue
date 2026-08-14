@@ -30,7 +30,7 @@ const list = ref([
 </script>
 
 <style scoped>
-.page { padding: 0 24rpx 24rpx; background: #F5F3EE; min-height: 100vh; }
+.page { padding: 0 24rpx 24rpx; background: #F5F5F3; min-height: 100vh; }
 
 .grid { display: flex; flex-wrap: wrap; padding-top: 16rpx; }
 .cell { width: 330rpx; background: #fff; border-radius: 16rpx; padding: 16rpx 16rpx 20rpx; display: flex; flex-direction: column; align-items: center; margin-right: 24rpx; margin-bottom: 24rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05); box-sizing: border-box; }
@@ -38,6 +38,6 @@ const list = ref([
 .ph-img { width: 100%; height: 200rpx; border-radius: 12rpx; }
 .name { font-size: 28rpx; color: #2C2C2A; margin-top: 12rpx; text-align: center; font-weight: 500; }
 .price { font-size: 32rpx; color: #0BAE7E; font-weight: 700; margin-top: 6rpx; }
-.tag { font-size: 22rpx; color: #B0B0B0; margin-top: 4rpx; background: #F5F3EE; padding: 4rpx 16rpx; border-radius: 999rpx; }
+.tag { font-size: 22rpx; color: #B0B0B0; margin-top: 4rpx; background: #F5F5F3; padding: 4rpx 16rpx; border-radius: 999rpx; }
 .footer-tip { text-align: center; color: #B0B0B0; font-size: 22rpx; margin-top: 32rpx; padding-bottom: 24rpx; }
 </style>

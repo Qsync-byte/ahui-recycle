@@ -13,6 +13,9 @@
   },
   "mp-weixin": {
     "appid": "wxfdd6d6b6ef01434b",
+    "projectConfig": {
+      "lazyCodeLoading": "requiredComponents"
+    },
     "setting": {
       "urlCheck": true,
       "es6": true,
