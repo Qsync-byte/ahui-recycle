@@ -6,4 +6,4 @@ unpackage/
 .hbuilderx/
 .idea/
 .vscode/
-.workbuddy/
+.workbuddy/project.private.config.json
